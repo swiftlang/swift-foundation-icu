@@ -19,6 +19,18 @@ swift run icu-export -i /path/to/ICU -s /path/to/swift-foundation-icu -o /output
 
 `icu-export` will create a directory `SwiftFoundationICU` under `/output/path` that contains the newly updated ICU.
 
+### Building the data with a subset of locales
+
+`--locales` builds the ICU data file with only the listed locales:
+
+```bash
+swift run icu-export -i /path/to/ICU -s /path/to/swift-foundation-icu -o /output/path --locales en,es
+```
+
+Each listed locale keeps its regional locales (`en` keeps `en_GB`) and its parent locales. Root and `en_US_POSIX` are always kept. A locale that isn't kept falls back like a locale with no data does today: to its parent if that is kept, otherwise to ICU's default locale. `--drop-break-dictionaries` also removes the break dictionaries of the languages that aren't listed.
+
+ICUExport writes the filter to `icu-data-filter.json` in the output directory. With `--locales`, remove the `build` directory in the ICU checkout first, since it may have been built with other locales.
+
 —
 ### Known Limitations
 
